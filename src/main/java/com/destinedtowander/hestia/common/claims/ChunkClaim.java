@@ -15,8 +15,12 @@ public class ChunkClaim {
     public final UUID faction;
     public final Set<BlockPos> pylons = new HashSet<>();
 
+    public ChunkClaim(UUID faction, int maxHealth) {
+        this(faction, maxHealth, maxHealth);
+    }
+
     public ChunkClaim(UUID faction, int health, int maxHealth) {
-        this.faction = faction;
+        this(faction);
         this.health = health;
         this.maxHealth = maxHealth;
     }

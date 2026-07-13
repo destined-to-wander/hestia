@@ -12,6 +12,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ChunkPos;
 
+import java.util.Objects;
+
 public class ClaimTesterItem extends Item {
     public ClaimTesterItem(Properties properties) {
         super(properties);
@@ -26,7 +28,9 @@ public class ClaimTesterItem extends Item {
         ChunkPos chunk = new ChunkPos(context.getClickedPos());
         ResourceLocation dimension = server.dimension().location();
 
-        ChunkClaim claim = ClaimManager.get(server).getClaim(dimension, chunk);
+        ClaimManager manager = ClaimManager.get(server);
+        ChunkClaim claim = manager.getClaim(dimension, chunk);
+
         player.sendSystemMessage(Component.literal(dimension.toString()));
         player.sendSystemMessage(
             Component.literal("Coords ").append(
@@ -34,14 +38,14 @@ public class ClaimTesterItem extends Item {
             )
         );
         if (claim != null) {
-            player.sendSystemMessage(Component.literal("Claimed").withStyle(ChatFormatting.GREEN));
+            player.sendSystemMessage(Component.literal("Claimed: ").withStyle(ChatFormatting.GREEN)
+                .append(Objects.requireNonNull(manager.getFaction(claim.faction)).name));
             player.sendSystemMessage(Component.literal("Health [").withColor(0x24f061)
                 .append(String.valueOf(claim.health)).withStyle(ChatFormatting.GREEN)
                 .append("/").withColor(0x24f061)
                 .append(String.valueOf(claim.maxHealth)).withStyle(ChatFormatting.DARK_GREEN)
-                .append(" ]").withColor(0x24f061));
-        } else
-            player.sendSystemMessage(Component.literal("Unclaimed").withStyle(ChatFormatting.GREEN));
+                .append("]").withColor(0x24f061));
+        } else player.sendSystemMessage(Component.literal("Unclaimed").withStyle(ChatFormatting.GREEN));
         return InteractionResult.SUCCESS;
     }
 }

@@ -1,0 +1,16 @@
+{
+  "itemGroup.hestia": "Hestia",
+  "block.hestia.example_block": "Example Block",
+  "block.hestia.hearth": "Hearth",
+  "block.hestia.pylon_bonfire": "Pylon Bonfire",
+
+  "item.hestia.claim_tester": "Claim Tester",
+
+  "hestia.configuration.title": "Hestia Configs",
+  "hestia.configuration.section.hestia.common.toml": "Hestia Configs",
+  "hestia.configuration.section.hestia.common.toml.title": "Hestia Configs",
+  "hestia.configuration.items": "Item List",
+  "hestia.configuration.logDirtBlock": "Log Dirt Block",
+  "hestia.configuration.magicNumberIntroduction": "Magic Number Text",
+  "hestia.configuration.magicNumber": "Magic Number"
+}

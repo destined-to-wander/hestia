@@ -1,14 +1,11 @@
 package com.destinedtowander.hestia.common.claims;
 
-import com.destinedtowander.hestia.common.factions.Faction;
-import com.destinedtowander.hestia.common.index.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,7 +15,7 @@ public class ClaimManagerSavedData extends SavedData {
 
     public final Map<ClaimLocation, ChunkClaim> globalClaimedChunks = new HashMap<>();
     public final Map<UUID, Set<ClaimLocation>> factionClaimsCache = new HashMap<>();
-    public final Map<UUID, Faction> playerFactionCache = new HashMap<>();
+    public final Map<UUID, UUID> playerFactionCache = new HashMap<>();
     public final Map<UUID, Faction> factions = new HashMap<>();
 
     public static SavedData.Factory<ClaimManagerSavedData> factory() {
@@ -70,6 +67,7 @@ public class ClaimManagerSavedData extends SavedData {
         for (var factionEntry: this.factions.entrySet()) {
             CompoundTag faction = new CompoundTag();
             faction.putUUID("id", factionEntry.getKey());
+            faction.putUUID("owner", factionEntry.getValue().getOwner());
             faction.putString("name", factionEntry.getValue().getName());
             faction.putInt("x", factionEntry.getValue().hearth.getX());
             faction.putInt("y", factionEntry.getValue().hearth.getY());
@@ -108,7 +106,8 @@ public class ClaimManagerSavedData extends SavedData {
                     factionTag.getInt("x"),
                     factionTag.getInt("y"),
                     factionTag.getInt("z")
-                )
+                ),
+                factionTag.getUUID("owner")
             );
 
             for (Tag t2 : factionTag.getList("roles", Tag.TAG_COMPOUND)) {
@@ -119,7 +118,7 @@ public class ClaimManagerSavedData extends SavedData {
             for (Tag t2 : factionTag.getList("players", Tag.TAG_COMPOUND)) {
                 CompoundTag playerTag = (CompoundTag) t2;
                 faction.players.put(playerTag.getUUID("playerID"),playerTag.getUUID("roleID"));
-
+                data.playerFactionCache.put(playerTag.getUUID("playerID"), faction.getId());
             }
 
             data.factions.put(faction.getId(), faction);

@@ -1,13 +1,12 @@
 package com.destinedtowander.hestia.common.blocks.entity;
 
 import com.destinedtowander.hestia.common.claims.ClaimManager;
-import com.destinedtowander.hestia.common.factions.Faction;
+import com.destinedtowander.hestia.common.claims.Faction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.UUID;
@@ -22,23 +21,26 @@ public class HearthBlockEntity extends BlockEntity {
     }
 
     public void onPlacedBy(Player player) {
-
         if (this.level == null || this.level.isClientSide()) return;
 
         ServerLevel server = (ServerLevel) this.level;
-
         ClaimManager manager = ClaimManager.get(server);
 
-        ChunkPos chunk = new ChunkPos(worldPosition);
+        // create faction
+        Faction faction = manager.createFaction("Temp Faction", worldPosition, player.getUUID());
+        factionID = faction.getId();
 
-        // create faction OR bind existing
-        Faction faction = manager.createFaction("Temp Faction", worldPosition);
-
-        boolean success = manager.attemptClaim(
-            faction,
+        manager.attemptClaim(
+            factionID,
             server.dimension().location(),
-            chunk
+            new ChunkPos(worldPosition)
         );
+    }
 
+    public void onDestroyed() {
+        if (this.level == null || this.level.isClientSide()) return;
+        ServerLevel server = (ServerLevel) this.level;
+        ClaimManager manager = ClaimManager.get(server);
+        manager.deleteFaction(this.factionID);
     }
 }
