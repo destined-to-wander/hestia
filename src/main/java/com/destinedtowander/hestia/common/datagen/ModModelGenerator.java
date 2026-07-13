@@ -56,7 +56,7 @@ public class ModModelGenerator {
             //simpleBlockItem(ModBlocks.HEARTH.getId());
             //simpleBlockItem(ModBlocks.PYLON_BONFIRE.getId());
 
-            withExistingParent(ModItems.CLAIM_TESTER.getId().toString(), mcLoc("item/generated")).texture("layer0", "minecraft:item/stick");
+            withExistingParent(ModItems.CLAIM_TESTER.getId().toString(), mcLoc("item/generated")).texture("layer0", "minecraft:item/blaze_rod");
         }
     }
 }

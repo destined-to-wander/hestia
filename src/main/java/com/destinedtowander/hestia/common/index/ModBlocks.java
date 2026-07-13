@@ -1,16 +1,14 @@
 package com.destinedtowander.hestia.common.index;
 
-import com.destinedtowander.hestia.common.blocks.BonfireBlock;
+import com.destinedtowander.hestia.common.blocks.PylonBlock;
 import com.destinedtowander.hestia.common.blocks.HearthBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 import static com.destinedtowander.hestia.Hestia.MODID;
@@ -25,11 +23,11 @@ public class ModBlocks {
     static {
         HEARTH = registerBlock("hearth", () -> new HearthBlock(
             BlockBehaviour.Properties.of()
-                .pushReaction(PushReaction.BLOCK)
+                .strength(1.5F, 1200F)
         ));
-        PYLON_BONFIRE = registerBlock("pylon_bonfire", () -> new BonfireBlock(
+        PYLON_BONFIRE = registerBlock("pylon_bonfire", () -> new PylonBlock(
             BlockBehaviour.Properties.of()
-                .pushReaction(PushReaction.BLOCK)
+                .strength(1.5F, 1200F)
         ));
     }
 

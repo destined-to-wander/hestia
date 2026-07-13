@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Properties;
@@ -36,5 +37,17 @@ public class HearthBlock extends Block implements EntityBlock {
         hearthBlockEntity.onPlacedBy(player);
 
         super.setPlacedBy(level, pos, state, placer, stack);
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        HearthBlockEntity hearthBlockEntity = (HearthBlockEntity) level.getBlockEntity(pos);
+        if (hearthBlockEntity != null) hearthBlockEntity.onDestroyed();
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }
